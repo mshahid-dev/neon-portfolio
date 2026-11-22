@@ -5,9 +5,9 @@ import type { ReactNode } from "react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Alex Rivera — Creative Developer Portfolio" },
-      { name: "description", content: "Portfolio of Alex Rivera, a creative developer crafting futuristic digital experiences." },
-      { property: "og:title", content: "Alex Rivera — Creative Developer" },
+      { title: "[YOUR NAME] — UI/UX Designer & Full-Stack Developer" },
+      { name: "description", content: "Portfolio of [YOUR NAME], a UI/UX designer and full-stack developer." },
+      { property: "og:title", content: "[YOUR NAME] — UI/UX Designer & Full-Stack Developer" },
       { property: "og:description", content: "Futuristic web experiences, products and interfaces." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -50,7 +50,7 @@ function Index() {
 
       <header className="fixed inset-x-0 top-4 z-50 mx-auto w-[calc(100%-2rem)] max-w-5xl">
         <nav className="glass flex items-center justify-between rounded-full px-5 py-3">
-          <a href="#top" className="font-display text-lg font-bold text-gradient">AR.</a>
+          <a href="#top" className="font-display text-lg font-bold text-gradient">YN.</a>
           <div className="hidden gap-6 text-sm text-muted-foreground md:flex">
             {nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`} className="transition-colors hover:text-primary">{n}</a>)}
           </div>
@@ -63,14 +63,14 @@ function Index() {
           <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-accent" />Available for new projects
         </motion.p>
         <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="text-5xl font-bold leading-[1.05] sm:text-7xl md:text-8xl">
-          Hi, I'm Alex.<br /><span className="text-gradient">I build the future.</span>
+          I design and build <span className="text-gradient">digital experiences</span>
         </motion.h1>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }} className="mt-6 max-w-xl text-lg text-muted-foreground">
-          Creative developer & designer crafting immersive digital products with clean code and bold interfaces.
+          <span className="block font-display text-2xl font-semibold text-foreground">[YOUR NAME]</span>UI/UX Designer & Full-Stack Developer
         </motion.p>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-10 flex flex-wrap gap-4">
-          <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} href="#projects" className="glow rounded-full bg-neon px-7 py-3 font-semibold text-primary-foreground">View my work</motion.a>
-          <motion.a whileHover={{ scale: 1.05 }} href="#contact" className="glass rounded-full px-7 py-3 font-semibold">Get in touch</motion.a>
+          <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} href="#projects" className="glow rounded-full bg-neon px-7 py-3 font-semibold text-primary-foreground">View My Work</motion.a>
+          <motion.a whileHover={{ scale: 1.05 }} href="#contact" className="glass rounded-full px-7 py-3 font-semibold">Contact Me</motion.a>
         </motion.div>
       </section>
 
@@ -86,18 +86,25 @@ function Index() {
       </Section>
 
       <Section id="skills" kicker="02 — Skills" title="Tools of the trade.">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {["React", "TypeScript", "Next.js", "Node.js", "Three.js", "Figma", "Tailwind", "PostgreSQL"].map((s, i) => (
-            <Card key={s} i={i} className="text-center"><p className="font-display text-lg font-semibold">{s}</p>
-              <div className="mt-3 h-1 overflow-hidden rounded-full bg-muted"><motion.div initial={{ width: 0 }} whileInView={{ width: `${70 + ((i * 7) % 28)}%` }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.2 }} className="h-full bg-neon" /></div>
-            </Card>
+        <div className="grid gap-10 md:grid-cols-2">
+          {([["Design", ["Figma", "Wireframing", "Prototyping", "User Research", "Design Systems"]], ["Development", ["React", "Next.js", "Tailwind CSS", "Node.js", "Supabase"]]] as const).map(([g, list]) => (
+            <div key={g}>
+              <h3 className="mb-5 text-2xl font-bold text-gradient">{g}</h3>
+              <div className="grid grid-cols-2 gap-4">
+                {list.map((s, i) => (
+                  <Card key={s} i={i} className="text-center"><p className="font-display text-lg font-semibold">{s}</p>
+                    <div className="mt-3 h-1 overflow-hidden rounded-full bg-muted"><motion.div initial={{ width: 0 }} whileInView={{ width: `${70 + ((i * 7) % 28)}%` }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.2 }} className="h-full bg-neon" /></div>
+                  </Card>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </Section>
 
       <Section id="projects" kicker="03 — Projects" title="Selected work.">
-        <div className="grid gap-6 md:grid-cols-2">
-          {[["Nebula Dashboard", "Analytics platform with real-time 3D visualizations."], ["Pulse Commerce", "Headless storefront serving 1M+ monthly users."], ["Orbit AI", "Conversational assistant for creative teams."], ["Flux Studio", "Generative design tool built on WebGL."]].map(([t, d], i) => (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {[["Nebula Dashboard", "Analytics platform with real-time 3D visualizations."], ["Pulse Commerce", "Headless storefront serving 1M+ monthly users."], ["Orbit AI", "Conversational assistant for creative teams."], ["Flux Studio", "Generative design tool built on WebGL."], ["Halo Banking", "Mobile banking app redesign with a full design system."], ["Vista Travel", "Booking platform with research-led UX and Supabase backend."]].map(([t, d], i) => (
             <Card key={t} i={i} className="group overflow-hidden p-0">
               <div className="relative h-48 overflow-hidden bg-muted">
                 <div className="absolute inset-0 bg-neon opacity-30 transition-all duration-700 group-hover:scale-110 group-hover:opacity-60" />
@@ -107,6 +114,10 @@ function Index() {
                 <h3 className="text-2xl font-bold">{t}</h3>
                 <p className="mt-2 text-muted-foreground">{d}</p>
                 <div className="mt-4 flex gap-2 text-xs">{["React", "WebGL"].map((x) => <span key={x} className="rounded-full border px-3 py-1 text-primary">{x}</span>)}</div>
+                <div className="mt-6 flex gap-3 text-sm font-semibold">
+                  <a href="#" className="rounded-full bg-neon px-4 py-2 text-primary-foreground transition-transform hover:scale-105">Case Study</a>
+                  <a href="#" className="glass rounded-full px-4 py-2 transition-colors hover:text-primary">Live Demo</a>
+                </div>
               </div>
             </Card>
           ))}
@@ -131,7 +142,7 @@ function Index() {
           {[["Sarah Chen", "CEO, Lumen"], ["Marcus Wright", "CTO, Vertex"], ["Priya Nair", "Design Lead, Arc"]].map(([n, r], i) => (
             <Card key={n} i={i}>
               <p className="text-4xl leading-none text-gradient">"</p>
-              <p className="text-muted-foreground">Alex delivered beyond expectations — fast, thoughtful and incredibly detail-oriented. A true partner.</p>
+              <p className="text-muted-foreground">[YOUR NAME] delivered beyond expectations — fast, thoughtful and incredibly detail-oriented. A true partner.</p>
               <div className="mt-6 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-neon" />
                 <div><p className="font-semibold">{n}</p><p className="text-sm text-muted-foreground">{r}</p></div>
@@ -152,9 +163,14 @@ function Index() {
             <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="glow rounded-xl bg-neon py-3 font-semibold text-primary-foreground">Send message</motion.button>
           </form>
         </Card>
+        <motion.div {...fade} className="mt-10 flex flex-wrap justify-center gap-3">
+          {["LinkedIn", "GitHub", "Behance", "Dribbble"].map((n) => (
+            <motion.a key={n} href="#" whileHover={{ y: -4 }} className="glass rounded-full px-5 py-2 text-sm font-semibold transition-shadow hover:glow hover:text-primary">{n}</motion.a>
+          ))}
+        </motion.div>
       </Section>
 
-      <footer className="border-t py-8 text-center text-sm text-muted-foreground">© 2026 Alex Rivera. Crafted with code & neon.</footer>
+      <footer className="border-t py-8 text-center text-sm text-muted-foreground">© 2026 [YOUR NAME]. Crafted with code & neon.</footer>
     </div>
   );
 }
