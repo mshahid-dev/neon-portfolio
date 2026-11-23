@@ -15,6 +15,13 @@
       "when": 1795422435755,
       "tag": "0001_tighten_role_lookup_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795423954697,
+      "tag": "0002_assign_confirmed_portfolio_owner",
+      "breakpoints": true
     }
   ]
 }

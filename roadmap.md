@@ -1,6 +1,7 @@
 - [x] Connect Lovable Cloud; use login details and separate roles without extra profiles.
-- [ ] Create portfolio tables, initial content, and public/admin access policies.
-- [ ] Load Projects, Skills, and Testimonials from saved content without redesigning the site.
-- [ ] Save and validate contact submissions.
-- [ ] Add email/password login and signup, session-aware navigation, and secure admin detection.
+- [x] Create portfolio tables, initial content, and public/admin access policies.
+- [x] Load Projects, Skills, and Testimonials from saved content without redesigning the site.
+- [x] Save and validate contact submissions.
+- [x] Add email/password login and signup, session-aware navigation, and secure admin detection.
+- [ ] Grant the first admin role to m41016423@gmail.com only after email confirmation.
 - [ ] Test public submissions, authentication, access restrictions, and existing site behavior.
