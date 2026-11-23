@@ -81,7 +81,7 @@
 
 /* Keep reflective shapes at the edges and preserve the existing hero contrast. */
 .hero-scene {
-  opacity: 0.8;
+  opacity: 0.92;
   mask-image: linear-gradient(to bottom, transparent, black 12%, black 85%, transparent);
 }
 .hero-scene::after {

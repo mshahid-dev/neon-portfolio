@@ -88,15 +88,15 @@ function Shapes({ mobile, reducedMotion, active, cyan, pink, host }: HeroScenePr
         <Lightformer intensity={3} color={pink} position={[-4, 1, 2]} rotation-y={Math.PI / 3} scale={[3, 5, 1]} />
       </Environment>
       <group ref={group}>
-        {!mobile && <mesh ref={knot} scale={0.67}>
+        {!mobile && <mesh ref={knot} scale={0.75}>
           <torusKnotGeometry args={[0.8, 0.23, 96, 12]} />
           <meshPhysicalMaterial color={cyan} metalness={0.78} roughness={0.16} clearcoat={1} clearcoatRoughness={0.1} emissive={cyan} emissiveIntensity={0.18} />
         </mesh>}
-        <mesh ref={crystal} scale={mobile ? 0.48 : 0.72}>
+        <mesh ref={crystal} scale={mobile ? 0.48 : 0.81}>
           <icosahedronGeometry args={[0.8, 0]} />
           <meshPhysicalMaterial color={pink} metalness={0.5} roughness={0.12} clearcoat={1} flatShading emissive={pink} emissiveIntensity={0.12} />
         </mesh>
-        <mesh ref={sphere} scale={mobile ? 0.34 : 0.43}>
+        <mesh ref={sphere} scale={mobile ? 0.34 : 0.48}>
           <sphereGeometry args={[1, mobile ? 16 : 32, mobile ? 12 : 24]} />
           <meshPhysicalMaterial color={cyan} metalness={0.85} roughness={0.12} clearcoat={1} emissive={cyan} emissiveIntensity={0.1} />
         </mesh>
