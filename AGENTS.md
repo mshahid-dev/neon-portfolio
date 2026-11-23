@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the hero's optional R3F scene in a lazy-loaded module mounted after an effect; preserve server-rendered portfolio content and avoid browser APIs in the SSR import graph.
+- Read 3D colors from the global CSS palette, use local Lightformers for reflections, and keep the decorative canvas pointer-transparent so hero links remain usable.
+- Animate the hero with a single ref-based frame callback, throttle demand rendering, pause offscreen/hidden, and use fewer meshes without bloom on mobile; this limits decorative GPU work.

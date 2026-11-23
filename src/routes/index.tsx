@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import HeroBackground from "@/components/hero-background";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -58,7 +59,8 @@ function Index() {
         </nav>
       </header>
 
-      <section id="top" className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-5 pt-24">
+      <section id="top" className="relative isolate mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-5 pt-24">
+        <HeroBackground />
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass mb-6 w-fit rounded-full px-4 py-1.5 text-sm text-muted-foreground">
           <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-accent" />Available for new projects
         </motion.p>

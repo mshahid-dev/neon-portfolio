@@ -78,3 +78,18 @@
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
+
+/* Keep reflective shapes at the edges and preserve the existing hero contrast. */
+.hero-scene {
+  opacity: 0.8;
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 85%, transparent);
+}
+.hero-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 42% 49%, var(--background) 8%, color-mix(in oklab, var(--background) 80%, transparent) 32%, transparent 70%);
+}
+@media (max-width: 767px) {
+  .hero-scene { opacity: 0.55; }
+}
