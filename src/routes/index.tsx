@@ -2,8 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import HeroBackground from "@/components/hero-background";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import ContactForm from "@/components/contact-form";
+import AccountLink from "@/components/account-link";
+import { portfolioQuery } from "@/lib/portfolio-query";
+import { safePortfolioUrl } from "@/lib/portfolio-schemas";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(portfolioQuery),
+  errorComponent: PortfolioError,
+  notFoundComponent: () => <p className="p-8 text-muted-foreground">Portfolio content was not found.</p>,
   head: () => ({
     meta: [
       { title: "M Shahid — UI/UX Designer & Full-Stack Developer" },
@@ -41,6 +50,7 @@ const Card = ({ children, i = 0, className = "" }: { children: ReactNode; i?: nu
 );
 
 function Index() {
+  const { data: { projects, skills, testimonials } } = useSuspenseQuery(portfolioQuery);
   return (
     <div className="relative overflow-x-hidden">
       <div className="pointer-events-none fixed inset-0 -z-10">
@@ -55,7 +65,10 @@ function Index() {
           <div className="hidden gap-6 text-sm text-muted-foreground md:flex">
             {nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`} className="transition-colors hover:text-primary">{n}</a>)}
           </div>
-          <a href="#contact" className="rounded-full bg-neon px-4 py-1.5 text-sm font-semibold text-primary-foreground">Hire me</a>
+          <div className="flex items-center gap-2">
+            <a href="#contact" className="rounded-full bg-neon px-4 py-1.5 text-sm font-semibold text-primary-foreground">Hire me</a>
+            <AccountLink />
+          </div>
         </nav>
       </header>
 
@@ -89,13 +102,13 @@ function Index() {
 
       <Section id="skills" kicker="02 — Skills" title="Tools of the trade.">
         <div className="grid gap-10 md:grid-cols-2">
-          {([["Design", ["Figma", "Wireframing", "Prototyping", "User Research", "Design Systems"]], ["Development", ["React", "Next.js", "Tailwind CSS", "Node.js", "Supabase"]]] as const).map(([g, list]) => (
+          {(["Design", "Development"] as const).map((g) => (
             <div key={g}>
               <h3 className="mb-5 text-2xl font-bold text-gradient">{g}</h3>
               <div className="grid grid-cols-2 gap-4">
-                {list.map((s, i) => (
-                  <Card key={s} i={i} className="text-center"><p className="font-display text-lg font-semibold">{s}</p>
-                    <div className="mt-3 h-1 overflow-hidden rounded-full bg-muted"><motion.div initial={{ width: 0 }} whileInView={{ width: `${70 + ((i * 7) % 28)}%` }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.2 }} className="h-full bg-neon" /></div>
+                {skills.filter((s) => s.category === g).map((s, i) => (
+                  <Card key={s.id} i={i} className="text-center"><p className="font-display text-lg font-semibold">{s.name}</p>
+                    <div className="mt-3 h-1 overflow-hidden rounded-full bg-muted"><motion.div initial={{ width: 0 }} whileInView={{ width: `${s.level}%` }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.2 }} className="h-full bg-neon" /></div>
                   </Card>
                 ))}
               </div>
@@ -106,19 +119,21 @@ function Index() {
 
       <Section id="projects" kicker="03 — Projects" title="Selected work.">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {[["Nebula Dashboard", "Analytics platform with real-time 3D visualizations."], ["Pulse Commerce", "Headless storefront serving 1M+ monthly users."], ["Orbit AI", "Conversational assistant for creative teams."], ["Flux Studio", "Generative design tool built on WebGL."], ["Halo Banking", "Mobile banking app redesign with a full design system."], ["Vista Travel", "Booking platform with research-led UX and Supabase backend."]].map(([t, d], i) => (
-            <Card key={t} i={i} className="group overflow-hidden p-0">
+          {projects.map((project, i) => (
+            <Card key={project.id} i={i} className="group overflow-hidden p-0">
               <div className="relative h-48 overflow-hidden bg-muted">
+                {safePortfolioUrl(project.image_url) ? <img src={safePortfolioUrl(project.image_url)} alt={project.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" /> : <>
                 <div className="absolute inset-0 bg-neon opacity-30 transition-all duration-700 group-hover:scale-110 group-hover:opacity-60" />
                 <div className="grid-bg absolute inset-0" />
+                </>}
               </div>
               <div className="p-6">
-                <h3 className="text-2xl font-bold">{t}</h3>
-                <p className="mt-2 text-muted-foreground">{d}</p>
-                <div className="mt-4 flex gap-2 text-xs">{["React", "WebGL"].map((x) => <span key={x} className="rounded-full border px-3 py-1 text-primary">{x}</span>)}</div>
+                <h3 className="text-2xl font-bold">{project.title}</h3>
+                <p className="mt-2 text-muted-foreground">{project.description}</p>
+                <div className="mt-4 flex flex-wrap gap-2 text-xs">{project.tags.map((x) => <span key={x} className="rounded-full border px-3 py-1 text-primary">{x}</span>)}</div>
                 <div className="mt-6 flex gap-3 text-sm font-semibold">
-                  <a href="#" className="rounded-full bg-neon px-4 py-2 text-primary-foreground transition-transform hover:scale-105">Case Study</a>
-                  <a href="#" className="glass rounded-full px-4 py-2 transition-colors hover:text-primary">Live Demo</a>
+                  <Button asChild={Boolean(safePortfolioUrl(project.case_study_url))} disabled={!safePortfolioUrl(project.case_study_url)} className="rounded-full bg-neon px-4 py-2 text-primary-foreground transition-transform hover:scale-105 disabled:opacity-100" title={!safePortfolioUrl(project.case_study_url) ? "Case study coming soon" : undefined}>{safePortfolioUrl(project.case_study_url) ? <a href={safePortfolioUrl(project.case_study_url)} target="_blank" rel="noopener noreferrer">Case Study</a> : "Case Study"}</Button>
+                  <Button variant="ghost" asChild={Boolean(safePortfolioUrl(project.live_url))} disabled={!safePortfolioUrl(project.live_url)} className="glass rounded-full px-4 py-2 transition-colors hover:text-primary disabled:opacity-100" title={!safePortfolioUrl(project.live_url) ? "Live demo coming soon" : undefined}>{safePortfolioUrl(project.live_url) ? <a href={safePortfolioUrl(project.live_url)} target="_blank" rel="noopener noreferrer">Live Demo</a> : "Live Demo"}</Button>
                 </div>
               </div>
             </Card>
@@ -141,13 +156,13 @@ function Index() {
 
       <Section id="testimonials" kicker="05 — Testimonials" title="Kind words.">
         <div className="grid gap-6 md:grid-cols-3">
-          {[["Sarah Chen", "CEO, Lumen"], ["Marcus Wright", "CTO, Vertex"], ["Priya Nair", "Design Lead, Arc"]].map(([n, r], i) => (
-            <Card key={n} i={i}>
+          {testimonials.map((testimonial, i) => (
+            <Card key={testimonial.id} i={i}>
               <p className="text-4xl leading-none text-gradient">"</p>
-              <p className="text-muted-foreground">M Shahid delivered beyond expectations — fast, thoughtful and incredibly detail-oriented. A true partner.</p>
+              <p className="text-muted-foreground">{testimonial.message}</p>
               <div className="mt-6 flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-neon" />
-                <div><p className="font-semibold">{n}</p><p className="text-sm text-muted-foreground">{r}</p></div>
+                {safePortfolioUrl(testimonial.avatar_url) ? <img src={safePortfolioUrl(testimonial.avatar_url)} alt="" loading="lazy" className="h-10 w-10 rounded-full object-cover" /> : <div className="h-10 w-10 rounded-full bg-neon" />}
+                <div><p className="font-semibold">{testimonial.name}</p><p className="text-sm text-muted-foreground">{testimonial.role}</p></div>
               </div>
             </Card>
           ))}
@@ -156,14 +171,7 @@ function Index() {
 
       <Section id="contact" kicker="06 — Contact" title="Let's build something great.">
         <Card className="mx-auto max-w-2xl">
-          <form onSubmit={(e) => e.preventDefault()} className="grid gap-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <input placeholder="Name" className="rounded-xl border bg-input px-4 py-3 outline-none focus:border-primary" />
-              <input type="email" placeholder="Email" className="rounded-xl border bg-input px-4 py-3 outline-none focus:border-primary" />
-            </div>
-            <textarea rows={5} placeholder="Tell me about your project" className="rounded-xl border bg-input px-4 py-3 outline-none focus:border-primary" />
-            <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="glow rounded-xl bg-neon py-3 font-semibold text-primary-foreground">Send message</motion.button>
-          </form>
+          <ContactForm />
         </Card>
         <motion.div {...fade} className="mt-10 flex flex-wrap justify-center gap-3">
           {["LinkedIn", "GitHub", "Behance", "Dribbble"].map((n) => (
@@ -175,4 +183,13 @@ function Index() {
       <footer className="border-t py-8 text-center text-sm text-muted-foreground">© 2026 M Shahid. Crafted with code & neon.</footer>
     </div>
   );
+}
+
+function PortfolioError() {
+  const queryClient = Route.useRouteContext().queryClient;
+  return <main className="flex min-h-screen flex-col items-center justify-center gap-5 px-5 text-center">
+    <h1 className="text-3xl font-bold">Content is temporarily unavailable</h1>
+    <p className="text-muted-foreground">Please try loading the portfolio again.</p>
+    <Button onClick={() => { void queryClient.invalidateQueries({ queryKey: ["portfolio"] }); window.location.reload(); }}>Try again</Button>
+  </main>;
 }

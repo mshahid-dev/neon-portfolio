@@ -32,3 +32,6 @@ use the editor.
 - Keep the hero's optional R3F scene in a lazy-loaded module mounted after an effect; preserve server-rendered portfolio content and avoid browser APIs in the SSR import graph.
 - Read 3D colors from the global CSS palette, use local Lightformers for reflections, and keep the decorative canvas pointer-transparent so hero links remain usable.
 - Animate the hero with a single ref-based frame callback, throttle demand rendering, pause offscreen/hidden, and use fewer meshes without bloom on mobile; this limits decorative GPU work.
+- Load public portfolio content through an anonymous publishable client inside a server function and TanStack Query loaders; never use privileged clients for public reads.
+- Validate contact input with a shared Zod schema before an insert-only public server function; database constraints and RLS also enforce safe input and keep messages private.
+- Maintain one root auth subscriber and verify admin access with the protected user_roles/has_role database policy; signups never automatically gain admin access and no extra profiles are used.
