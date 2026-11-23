@@ -5,9 +5,9 @@ import type { ReactNode } from "react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "[YOUR NAME] — UI/UX Designer & Full-Stack Developer" },
-      { name: "description", content: "Portfolio of [YOUR NAME], a UI/UX designer and full-stack developer." },
-      { property: "og:title", content: "[YOUR NAME] — UI/UX Designer & Full-Stack Developer" },
+      { title: "M Shahid — UI/UX Designer & Full-Stack Developer" },
+      { name: "description", content: "Portfolio of M Shahid, a UI/UX designer and full-stack developer." },
+      { property: "og:title", content: "M Shahid — UI/UX Designer & Full-Stack Developer" },
       { property: "og:description", content: "Futuristic web experiences, products and interfaces." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -50,7 +50,7 @@ function Index() {
 
       <header className="fixed inset-x-0 top-4 z-50 mx-auto w-[calc(100%-2rem)] max-w-5xl">
         <nav className="glass flex items-center justify-between rounded-full px-5 py-3">
-          <a href="#top" className="font-display text-lg font-bold text-gradient">YN.</a>
+          <a href="#top" className="font-display text-lg font-bold text-gradient">MS.</a>
           <div className="hidden gap-6 text-sm text-muted-foreground md:flex">
             {nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`} className="transition-colors hover:text-primary">{n}</a>)}
           </div>
@@ -66,7 +66,7 @@ function Index() {
           I design and build <span className="text-gradient">digital experiences</span>
         </motion.h1>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }} className="mt-6 max-w-xl text-lg text-muted-foreground">
-          <span className="block font-display text-2xl font-semibold text-foreground">[YOUR NAME]</span>UI/UX Designer & Full-Stack Developer
+          <span className="block font-display text-2xl font-semibold text-foreground">M Shahid</span>UI/UX Designer & Full-Stack Developer
         </motion.p>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-10 flex flex-wrap gap-4">
           <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} href="#projects" className="glow rounded-full bg-neon px-7 py-3 font-semibold text-primary-foreground">View My Work</motion.a>
@@ -76,7 +76,7 @@ function Index() {
 
       <Section id="about" kicker="01 — About" title="Designer at heart, engineer by trade.">
         <div className="grid gap-6 md:grid-cols-3">
-          <Card className="md:col-span-2"><p className="text-lg leading-relaxed text-muted-foreground">I'm a placeholder bio. For over 6 years I've helped startups and brands turn ambitious ideas into polished, high-performing products. I love motion, systems thinking, and the details that make interfaces feel alive.</p></Card>
+          <Card className="md:col-span-2"><p className="text-lg leading-relaxed text-muted-foreground">I'm a UI/UX designer who also builds full-stack products. For over 6 years I've helped startups and brands turn ambitious ideas into polished, high-performing products — shaping the experience first, then shipping the code that makes it real. I love motion, systems thinking, and the details that make interfaces feel alive.</p></Card>
           <div className="grid gap-6">
             {[["6+", "Years experience"], ["40+", "Projects shipped"]].map(([n, l], i) => (
               <Card key={l} i={i}><p className="text-4xl font-bold text-gradient">{n}</p><p className="text-muted-foreground">{l}</p></Card>
@@ -142,7 +142,7 @@ function Index() {
           {[["Sarah Chen", "CEO, Lumen"], ["Marcus Wright", "CTO, Vertex"], ["Priya Nair", "Design Lead, Arc"]].map(([n, r], i) => (
             <Card key={n} i={i}>
               <p className="text-4xl leading-none text-gradient">"</p>
-              <p className="text-muted-foreground">[YOUR NAME] delivered beyond expectations — fast, thoughtful and incredibly detail-oriented. A true partner.</p>
+              <p className="text-muted-foreground">M Shahid delivered beyond expectations — fast, thoughtful and incredibly detail-oriented. A true partner.</p>
               <div className="mt-6 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-neon" />
                 <div><p className="font-semibold">{n}</p><p className="text-sm text-muted-foreground">{r}</p></div>
@@ -170,7 +170,7 @@ function Index() {
         </motion.div>
       </Section>
 
-      <footer className="border-t py-8 text-center text-sm text-muted-foreground">© 2026 [YOUR NAME]. Crafted with code & neon.</footer>
+      <footer className="border-t py-8 text-center text-sm text-muted-foreground">© 2026 M Shahid. Crafted with code & neon.</footer>
     </div>
   );
 }
