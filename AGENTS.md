@@ -35,3 +35,4 @@ use the editor.
 - Load public portfolio content through an anonymous publishable client inside a server function and TanStack Query loaders; never use privileged clients for public reads.
 - Validate contact input with a shared Zod schema before an insert-only public server function; database constraints and RLS also enforce safe input and keep messages private.
 - Maintain one root auth subscriber and verify admin access with the protected user_roles/has_role database policy; signups never automatically gain admin access and no extra profiles are used.
+- Keep /admin under the client-only authenticated layout with role checks on the route and every server handler; dashboard CRUD uses the caller's RLS-scoped client and shared validation, never a service-role bypass.

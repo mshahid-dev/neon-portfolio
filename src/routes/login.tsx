@@ -50,6 +50,7 @@ function Login() {
         {user ? <div className="space-y-5">
           <p className="break-all text-muted-foreground">{user.email}</p>
           <p role="status" className="text-primary">{loading ? "Checking access…" : admin ? "Admin access" : "Signed in"}</p>
+          {admin && <Button asChild className="w-full bg-neon"><Link to="/admin">Admin dashboard</Link></Button>}
           <Button asChild className="w-full bg-neon"><Link to="/">View portfolio</Link></Button>
           <Button variant="outline" disabled={pending} className="w-full" onClick={async () => {
             setPending(true); try { await signOut(); } catch { setFeedback({ error: true, text: "Unable to sign out. Please try again." }); } finally { setPending(false); }

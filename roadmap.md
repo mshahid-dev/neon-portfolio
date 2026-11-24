@@ -3,5 +3,7 @@
 - [x] Load Projects, Skills, and Testimonials from saved content without redesigning the site.
 - [x] Save and validate contact submissions.
 - [x] Add email/password login and signup, session-aware navigation, and secure admin detection.
-- [ ] Grant the first admin role to m41016423@gmail.com only after email confirmation.
-- [ ] Test public submissions, authentication, access restrictions, and existing site behavior.
+- [ ] Activate admin access for m41016423@gmail.com — waiting for signup and email confirmation; the verified-email trigger is installed.
+- [x] Build protected /admin with project, skill, testimonial editing and message viewing/deletion.
+- [x] Test public submissions, signed-out access restrictions, dashboard commands, validation, and existing site behavior.
+- [ ] Verify signed-in admin saving/deleting end-to-end — waiting for a confirmed admin account; temporary test-account creation was declined.
