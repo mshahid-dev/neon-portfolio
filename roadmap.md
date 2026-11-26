@@ -9,3 +9,4 @@
 - [ ] Verify signed-in admin saving/deleting end-to-end — waiting for a confirmed admin account; temporary test-account creation was declined.
 - [x] Link project code to GitHub repo mshahid-dev/neon-portfolio — connected from Project settings > Git; Lovable created the private repository.
 - [ ] Confirm the portfolio code landed in neon-portfolio — the repository is private and the one-time GitHub check was declined; the Git panel status card or the repository page shows it.
+- [x] Deliver the website source code as a downloadable archive (neon-portfolio-code.zip in Files).
