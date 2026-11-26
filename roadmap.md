@@ -7,4 +7,5 @@
 - [x] Build protected /admin with project, skill, testimonial editing and message viewing/deletion.
 - [x] Test public submissions, signed-out access restrictions, dashboard commands, validation, and existing site behavior.
 - [ ] Verify signed-in admin saving/deleting end-to-end — waiting for a confirmed admin account; temporary test-account creation was declined.
-- [ ] Link project code to GitHub repo mshahid-dev/neon-portfolio — Git sync must be started from Project settings > Git and creates the repo itself; waiting on whether the repo was made by hand.
+- [x] Link project code to GitHub repo mshahid-dev/neon-portfolio — connected from Project settings > Git; Lovable created the private repository.
+- [ ] Confirm the portfolio code landed in neon-portfolio — the repository is private and the one-time GitHub check was declined; the Git panel status card or the repository page shows it.
